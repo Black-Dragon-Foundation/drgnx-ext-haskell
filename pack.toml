@@ -1,0 +1,41 @@
+# haskell: a built-in language pack (docs/develop/packs.md)
+schema = 1
+summary = "Haskell language support"
+
+[files]
+extensions = ["hs"]
+
+[[grammars]]
+name = "haskell"
+repo = "https://github.com/tree-sitter/tree-sitter-haskell"
+commit = "97288e585b0bd44199720280d067fa35bacd81ff"
+tree_sha256 = "d904897a7fd6a351521a82da84233ef74f7a2a796512e13a403a6f5a456cb095"
+src = "src"
+required = true
+
+[mode]
+ts = "haskell-ts-mode"
+package = "haskell-ts-mode"
+classic = "haskell-mode"
+
+[[servers]]
+id = "haskell-language-server"
+languages = ["haskell"]
+command = ["haskell-language-server-wrapper", "--lsp"]
+find = { path = "haskell-language-server-wrapper" }
+ready = { rule = "progress" }
+project_code = "the cabal or stack build of the project, with Template Haskell"
+needs_project_code = true
+memory = 4096
+
+[format]
+formatter = "ormolu"
+command = ["ormolu", "--stdin-input-file", "stdin"]
+config_files = ["fourmolu.yaml", ".ormolu"]
+
+[requires]
+packages = ["haskell-ts-mode"]
+
+# the signs of a comment (the command that comments lines)
+[comments]
+line = "--"
